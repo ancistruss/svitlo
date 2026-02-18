@@ -7,7 +7,7 @@ import os
 # ---------- Читаємо змінні середовища ----------
 BOT_TOKEN =  os.environ.get("BOT_TOKEN")
 CHAT_ID = os.environ.get("CHAT_ID")
-PING_TIMEOUT = int(os.environ.get("PING_TIMEOUT", 120))
+PING_TIMEOUT = int(os.environ.get("PING_TIMEOUT", 30))
 # -----------------------------------
 
 last_ping = time.time()
@@ -24,7 +24,7 @@ def ping():
     last_ping = time.time()
     if state == "DOWN":
         state = "UP"
-        send("⚡ Світло ЗʼЯВИЛОСЬ ✅")
+        send("Світло✅")
     return "ok"
 
 def watchdog():
@@ -32,7 +32,7 @@ def watchdog():
     while True:
         if state == "UP" and time.time() - last_ping > PING_TIMEOUT:
             state = "DOWN"
-            send("⚡ Світла НЕМА ❌")
+            send("Світла❌")
         time.sleep(5)
 
 threading.Thread(target=watchdog, daemon=True).start()
