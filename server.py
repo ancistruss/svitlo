@@ -12,7 +12,7 @@ PING_TIMEOUT = int(os.environ.get("PING_TIMEOUT", 120))
 
 last_ping = time.time()
 state = "UP"
-app = Flask(name)
+app = Flask(__name__)
 
 def send(text):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
