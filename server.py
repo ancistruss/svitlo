@@ -5,7 +5,7 @@ import threading
 import os
 
 # ---------- Читаємо змінні середовища ----------
-BOT_TOKEN = os.environ.get("BOT_TOKEN")
+BOT_TOKEN =  os.environ.get("BOT_TOKEN")
 CHAT_ID = os.environ.get("CHAT_ID")
 PING_TIMEOUT = int(os.environ.get("PING_TIMEOUT", 120))
 # -----------------------------------
